@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="How CellForge Converts PDF Tables to Excel">
   <meta name="twitter:description" content="From PDF geometry to native Excel cells in four steps.">
   <meta name="twitter:image" content="https://luffy1042.github.io/og-image.png">
-  <link rel="stylesheet" href="/assets/style.css?v=3">
+  <link rel="stylesheet" href="/assets/style.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,7 +52,7 @@
     <section class="hero" style="padding-top:48px">
       <div class="wrap">
         <span class="eyebrow">Under the hood</span>
-        <h1>From PDF geometry to <span class="accent">editable Excel cells</span></h1>
+        <h1>From PDF Geometry to <span class="accent">Editable Excel Cells</span></h1>
         <p class="lede">CellForge uses a shared intermediate representation so that what you preview is exactly what gets written to the workbook.</p>
       </div>
     </section>
@@ -61,19 +61,19 @@
       <div class="wrap">
         <ol class="steps">
           <li>
-            <h3>Read text and vector geometry</h3>
+            <h3>Read Text and Vector Geometry</h3>
             <p>The PDF is parsed for text spans, word positions, line segments and filled rectangles. Both the content and its placement are captured — not a rendered image of the page.</p>
           </li>
           <li>
-            <h3>Detect table regions and grids</h3>
+            <h3>Detect Table Regions and Grids</h3>
             <p>Intersecting vector lines form candidate grids. When a table has no drawn borders, text alignment is used instead: row bands come from line centers, column anchors from repeated word start positions.</p>
           </li>
           <li>
-            <h3>Infer merges without guessing</h3>
+            <h3>Infer Merges Without Guessing</h3>
             <p>A missing internal border is only interpreted as a merged cell when a text span genuinely crosses that boundary. Otherwise cells stay separate and are flagged as uncertain.</p>
           </li>
           <li>
-            <h3>Validate, then render</h3>
+            <h3>Validate, Then Render</h3>
             <p>The reconstructed table is checked against the source text, grid shape, numeric values and merged ranges. Only then is a workbook written with one worksheet per table.</p>
           </li>
         </ol>
@@ -83,13 +83,13 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>The intermediate representation</h2>
+          <h2>The Intermediate Representation</h2>
           <p>Both export modes consume the same table structure. That is why Original Layout and Clean Excel never disagree about which text belongs in which cell.</p>
         </div>
         <div class="grid grid-3">
-          <div class="card"><h3><code class="ident">CellIR</code></h3><p>Row, column, bounding box, text, font, fill, borders, alignment and merge bookkeeping for one cell.</p></div>
-          <div class="card"><h3><code class="ident">TableIR</code></h3><p>An ordered grid of cells, merged ranges, row heights, column widths, confidence and detection method.</p></div>
-          <div class="card"><h3><code class="ident">ValidationReport</code></h3><p>Checks and issues attached to a table, used to block unsafe exports and surface uncertainty.</p></div>
+          <div class="card"><h3 class="ident">CellIR</h3><p>Row, column, bounding box, text, font, fill, borders, alignment and merge bookkeeping for one cell.</p></div>
+          <div class="card"><h3 class="ident">TableIR</h3><p>An ordered grid of cells, merged ranges, row heights, column widths, confidence and detection method.</p></div>
+          <div class="card"><h3 class="ident">ValidationReport</h3><p>Checks and issues attached to a table, used to block unsafe exports and surface uncertainty.</p></div>
         </div>
       </div>
     </section>
@@ -97,7 +97,7 @@
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>Using the web tool</h2>
+          <h2>Using the Web Tool</h2>
           <p>The hosted workflow is deliberately short.</p>
         </div>
         <div class="table-wrap">
@@ -121,7 +121,7 @@
     <section class="section">
       <div class="wrap">
         <div class="callout">
-          <h2>Prefer to read more?</h2>
+          <h2>Prefer to Read More?</h2>
           <p>Explore the use cases or the frequently asked questions before you start.</p>
           <a class="btn btn-ghost" href="/use-cases/">Use cases</a>
           <a class="btn btn-ghost" href="/faq/">FAQ</a>
