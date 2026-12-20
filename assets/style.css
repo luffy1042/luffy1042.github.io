@@ -44,13 +44,14 @@ img { max-width: 100%; height: auto; }
   gap: 20px; min-height: 68px;
 }
 .brand {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 0;
   font-family: var(--display); font-weight: 700; letter-spacing: -.02em;
   font-size: 1.05rem; color: var(--ink);
 }
 .brand:hover { text-decoration: none; }
-.brand svg { flex: none; }
-.brand span { color: var(--signal); }
+.brand svg { flex: none; margin-right: 10px; }
+.brand-text { white-space: nowrap; }
+.brand-text span { color: var(--signal); }
 .site-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
 .site-nav a {
   color: var(--muted); font-size: .9rem; font-weight: 500;
