@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How CellForge Converts PDF Tables to Excel | Step by Step</title>
+  <meta name="description" content="See how CellForge converts a PDF table into editable Excel: text and vector extraction, grid detection, merged-cell inference, validation and workbook export.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1014">
+  <link rel="canonical" href="https://luffy1042.github.io/how-it-works/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CellForge">
+  <meta property="og:title" content="How CellForge Converts PDF Tables to Excel">
+  <meta property="og:description" content="From PDF geometry to native Excel cells in four steps.">
+  <meta property="og:url" content="https://luffy1042.github.io/how-it-works/">
+  <meta property="og:image" content="https://luffy1042.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How CellForge Converts PDF Tables to Excel">
+  <meta name="twitter:description" content="From PDF geometry to native Excel cells in four steps.">
+  <meta name="twitter:image" content="https://luffy1042.github.io/og-image.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://luffy1042.github.io/"},
+      {"@type":"ListItem","position":2,"name":"How it works","item":"https://luffy1042.github.io/how-it-works/"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="/" aria-label="CellForge home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#4cc9a0" fill-opacity="0.14" stroke="#4cc9a0" stroke-opacity="0.5"/><path d="M2 9h20M2 15h20M9 2v20M15 2v20" stroke="#4cc9a0" stroke-width="1.2"/></svg>
+      CELL<span>FORGE</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/features/">Features</a>
+      <a href="/how-it-works/" aria-current="page">How it works</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/faq/">FAQ</a>
+      <a class="nav-cta" href="https://cellforge-lyart.vercel.app/">Open the tool ↗</a>
+    </nav>
+  </div></header>
+
+  <main id="main">
+    <div class="wrap breadcrumbs"><a href="/">Home</a><span>/</span>How it works</div>
+    <section class="hero" style="padding-top:48px">
+      <div class="wrap">
+        <span class="eyebrow">Under the hood</span>
+        <h1>From PDF geometry to <span class="accent">editable Excel cells</span></h1>
+        <p class="lede">CellForge uses a shared intermediate representation so that what you preview is exactly what gets written to the workbook.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <ol class="steps">
+          <li>
+            <h3>Read text and vector geometry</h3>
+            <p>The PDF is parsed for text spans, word positions, line segments and filled rectangles. Both the content and its placement are captured — not a rendered image of the page.</p>
+          </li>
+          <li>
+            <h3>Detect table regions and grids</h3>
+            <p>Intersecting vector lines form candidate grids. When a table has no drawn borders, text alignment is used instead: row bands come from line centres, column anchors from repeated word start positions.</p>
+          </li>
+          <li>
+            <h3>Infer merges without guessing</h3>
+            <p>A missing internal border is only interpreted as a merged cell when a text span genuinely crosses that boundary. Otherwise cells stay separate and are flagged as uncertain.</p>
+          </li>
+          <li>
+            <h3>Validate, then render</h3>
+            <p>The reconstructed table is checked against the source text, grid shape, numeric values and merged ranges. Only then is a workbook written with one worksheet per table.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The intermediate representation</h2>
+          <p>Both export modes consume the same table structure. That is why Original Layout and Clean Excel never disagree about which text belongs in which cell.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><h3>CellIR</h3><p>Row, column, bounding box, text, font, fill, borders, alignment and merge bookkeeping for one cell.</p></div>
+          <div class="card"><h3>TableIR</h3><p>An ordered grid of cells, merged ranges, row heights, column widths, confidence and detection method.</p></div>
+          <div class="card"><h3>ValidationReport</h3><p>Checks and issues attached to a table, used to block unsafe exports and surface uncertainty.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Using the web tool</h2>
+          <p>The hosted workflow is deliberately short.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">What you do</th><th scope="col">What you get</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Upload a digital PDF, optionally set pages and password</td><td>Document loaded securely in a temporary session</td></tr>
+              <tr><td>2</td><td>Click Analyze document</td><td>Table list with previews, confidence and validation</td></tr>
+              <tr><td>3</td><td>Select tables and choose an export mode</td><td>Workbook preview state ready</td></tr>
+              <tr><td>4</td><td>Build workbook and download</td><td>One .xlsx with one worksheet per selected table</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="buttons" style="margin-top:30px">
+          <a class="btn btn-primary" href="https://cellforge-lyart.vercel.app/">Run it on a PDF →</a>
+          <a class="btn btn-ghost" href="/features/">See features</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="callout">
+          <h2>Prefer to read more?</h2>
+          <p>Explore the use cases or the frequently asked questions before you start.</p>
+          <a class="btn btn-ghost" href="/use-cases/">Use cases</a>
+          <a class="btn btn-ghost" href="/faq/">FAQ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">
+    <div class="cols">
+      <div><h4>Product</h4><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+      <div><h4>Start</h4><ul><li><a href="https://cellforge-lyart.vercel.app/">Open the tool</a></li><li><a href="https://github.com/luffy1042/CellForge">Source code</a></li></ul></div>
+      <div><h4>About</h4><p>Reconstruct tables from digital PDFs into native, editable Excel cells.</p></div>
+    </div>
+    <div class="bottom">© 2026 CellForge. Native cells only · one workbook per export.</div>
+  </div></footer>
+</body>
+</html>

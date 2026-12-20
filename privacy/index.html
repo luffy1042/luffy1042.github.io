@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — How CellForge Handles Uploaded PDFs</title>
+  <meta name="description" content="How CellForge handles uploaded PDF documents: temporary session storage, cleanup, no account requirement and no tracking on this landing page.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1014">
+  <link rel="canonical" href="https://luffy1042.github.io/privacy/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CellForge">
+  <meta property="og:title" content="Privacy — CellForge">
+  <meta property="og:description" content="How uploaded PDF documents are handled.">
+  <meta property="og:url" content="https://luffy1042.github.io/privacy/">
+  <meta property="og:image" content="https://luffy1042.github.io/og-image.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://luffy1042.github.io/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://luffy1042.github.io/privacy/"}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="/" aria-label="CellForge home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#4cc9a0" fill-opacity="0.14" stroke="#4cc9a0" stroke-opacity="0.5"/><path d="M2 9h20M2 15h20M9 2v20M15 2v20" stroke="#4cc9a0" stroke-width="1.2"/></svg>
+      CELL<span>FORGE</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/features/">Features</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/faq/">FAQ</a>
+      <a class="nav-cta" href="https://cellforge-lyart.vercel.app/">Open the tool ↗</a>
+    </nav>
+  </div></header>
+
+  <main id="main">
+    <div class="wrap breadcrumbs"><a href="/">Home</a><span>/</span>Privacy</div>
+    <section class="hero" style="padding-top:48px">
+      <div class="wrap">
+        <span class="eyebrow">Privacy</span>
+        <h1>Your document stays <span class="accent">yours</span></h1>
+        <p class="lede">CellForge is built to extract tables, not to collect documents.</p>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap">
+        <article class="prose">
+          <h2>Uploaded PDFs</h2>
+          <p>When you analyze a document, the PDF is written to temporary session storage so it can be read by the extraction engine and reused during export. Session data is cleaned up automatically after a short retention window. The tool does not require an account and does not build a profile of your documents.</p>
+
+          <h2>Large files</h2>
+          <p>Files above the direct-upload threshold are sent from your browser straight to temporary object storage. The API receives only a short reference to that file, fetches it, and processes it. This avoids serverless request-size limits without changing who can access the document.</p>
+
+          <h2>Exported workbooks</h2>
+          <p>Generated workbooks are returned directly to the browser. The extraction result is serialized and sent back for export rather than requiring the original PDF to be uploaded a second time.</p>
+
+          <h2>This landing page</h2>
+          <p>The GitHub Pages site you are reading is a static page. It uses no analytics, no advertising scripts and no third-party trackers. It does not set cookies.</p>
+
+          <h2>Third-party infrastructure</h2>
+          <p>The hosted tool runs on Vercel and uses Vercel Blob for temporary large-file handling. Those services process requests in the ordinary course of providing hosting and storage.</p>
+
+          <h2>Questions</h2>
+          <p>The engine is <a href="https://github.com/luffy1042/CellForge">open source</a>, so its handling of files can be inspected directly.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">
+    <div class="cols">
+      <div><h4>Product</h4><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+      <div><h4>Start</h4><ul><li><a href="https://cellforge-lyart.vercel.app/">Open the tool</a></li><li><a href="https://github.com/luffy1042/CellForge">Source code</a></li></ul></div>
+      <div><h4>About</h4><p>Reconstruct tables from digital PDFs into native, editable Excel cells.</p></div>
+    </div>
+    <div class="bottom">© 2026 CellForge. Native cells only · one workbook per export.</div>
+  </div></footer>
+</body>
+</html>
