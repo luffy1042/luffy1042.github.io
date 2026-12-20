@@ -110,8 +110,13 @@ p { margin: 0 0 18px; }
 }
 .card h3 { color: var(--ink); margin-bottom: 10px; }
 .ident {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: .95em; letter-spacing: -.02em; font-weight: 700;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  background: transparent;
+  padding: 0;
+  white-space: nowrap;
 }
 .card p { color: var(--muted); font-size: .95rem; margin: 0; }
 .card .num {
